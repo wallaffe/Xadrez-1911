@@ -1,4 +1,5 @@
 import pygame
+import os
 
 from pecas import Pecas
 
@@ -15,8 +16,13 @@ class Tabuleiro:
         for linha in range(8):
             for coluna in range(8):
                 cor = Tabuleiro.cores[(linha + coluna) % 2]
+
+                tela.blit(pygame.image.load(os.path.join("Resources","wn.png")).convert(), (linha*(700 // 8), coluna*(700 // 8)))
+                
+                #pygame.Surface.scroll(0, 0)
                 pygame.draw.rect(
                     tela, 
                     cor,
                     (coluna * (700 // 8), linha * (700 // 8), 700 // 8, 700 // 8)
                 )
+                #self.pecas.desenhar(tela)

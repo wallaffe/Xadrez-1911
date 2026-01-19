@@ -1,5 +1,6 @@
-import  pygame 
-from tabuleiro  import  Tabuleiro
+import pygame 
+import os
+from tabuleiro import Tabuleiro
 from pecas import Pecas
 
 class Main:
@@ -18,6 +19,7 @@ class Main:
                     rodando = False
 
             self.tabuleiro.desenhar(self.tela)
+            
             pygame.display.flip()
             self.relogio.tick(60)
 
